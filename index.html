@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desain Undangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Amiri:wght@400;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep-teal:#0F3B33;
+    --teal-2:#154B41;
+    --gold:#B8924A;
+    --gold-light:#D9BD84;
+    --ivory:#F7F2E7;
+    --ivory-2:#FBF8F0;
+    --ink:#22281F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html,body{
+    background:var(--deep-teal);
+    color:var(--ivory-2);
+    font-family:'Jost',sans-serif;
+    min-height:100%;
+    overflow-x:hidden;
+    width:100%;
+    -webkit-text-size-adjust:100%;
+  }
+
+  /* ================= APP SHELL ================= */
+  .app{
+    min-height:100vh;
+    width:100%;
+    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(184,146,74,0.16), transparent 45%),
+      radial-gradient(circle at 92% 100%, rgba(184,146,74,0.10), transparent 50%),
+      var(--deep-teal);
+    padding:36px 20px 60px;
+  }
+  @media (max-width:600px){
+    .app{ padding:24px 12px 40px; }
+  }
+
+  .app-header{
+    max-width:1180px;
+    margin:0 auto 30px;
+    text-align:center;
+  }
+  .app-eyebrow{
+    font-size:10.5px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    font-weight:500;
+  }
+  .app-title{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,42px);
+    color:var(--ivory-2);
+    margin-top:8px;
+  }
+  .app-sub{
+    font-size:13px;
+    color:#C9D3CD;
+    margin-top:8px;
+    max-width:480px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.6;
+    padding:0 8px;
+  }
+
+  .motif{
+    width:34px;
+    margin:14px auto 0;
+    opacity:0.9;
+  }
+
+  .layout{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:minmax(300px,380px) 1fr;
+    gap:28px;
+    align-items:start;
+    width:100%;
+  }
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr; gap:20px;}
+  }
+
+  /* ================= FORM PANEL ================= */
+  .form-panel{
+    background:var(--ivory-2);
+    border:1px solid rgba(184,146,74,0.35);
+    border-radius:4px;
+    padding:28px 26px 26px;
+    color:var(--ink);
+    position:sticky;
+    top:24px;
+    width:100%;
+    max-width:100%;
+  }
+  @media (max-width:900px){ .form-panel{position:static;} }
+  @media (max-width:600px){
+    .form-panel{ padding:20px 16px 18px; }
+  }
+
+  .form-section-label{
+    font-size:10px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+
+  .field{
+    margin-bottom:16px;
+  }
+  .field label{
+    display:block;
+    font-size:11px;
+    letter-spacing:0.5px;
+    color:#5b5947;
+    margin-bottom:6px;
+    text-transform:uppercase;
+  }
+  .field input,
+  .field textarea{
+    width:100%;
+    font-family:'Jost',sans-serif;
+    font-size:16px;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid #D9D2BE;
+    border-radius:3px;
+    padding:10px 12px;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus,
+  .field textarea:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(184,146,74,0.15);
+  }
+  .field textarea{ resize:vertical; min-height:56px; line-height:1.5; }
+
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .field-row3{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+  }
+  @media (max-width:380px){
+    .field-row, .field-row3{ grid-template-columns:1fr; }
+  }
+
+  .hr-gold{
+    border:none;
+    height:1px;
+    background:linear-gradient(to right, var(--gold-light), transparent);
+    margin:20px 0 18px;
+  }
+
+  .download-btn{
+    width:100%;
+    margin-top:6px;
+    background:var(--deep-teal);
+    color:#fff;
+    border:none;
+    padding:14px 16px;
+    border-radius:3px;
+    font-family:'Jost',sans-serif;
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .download-btn:hover{ background:var(--teal-2); }
+  .download-btn:active{ transform:scale(0.98); }
+  .download-btn[disabled]{ opacity:0.6; cursor:progress; }
+
+  .form-hint{
+    margin-top:12px;
+    font-size:11px;
+    color:#8a8672;
+    line-height:1.6;
+  }
+
+  /* ================= PREVIEW PANEL ================= */
+  .preview-panel{
+    display:flex;
+    justify-content:center;
+    width:100%;
+    min-width:0;
+  }
+  .preview-frame{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(184,146,74,0.25);
+    border-radius:6px;
+    padding:22px;
+    width:100%;
+    max-width:100%;
+    display:flex;
+    justify-content:center;
+    box-sizing:border-box;
+  }
+  @media (max-width:600px){
+    .preview-frame{ padding:12px; border-radius:4px; }
+  }
+  .scale-viewport{
+    overflow:hidden;
+    width:100%;
+    display:flex;
+    justify-content:center;
+  }
+  #scaleWrap{
+    transform-origin:top center;
+  }
+
+  /* ===== invitation styles (from source template) ===== */
+  .page{
+    position:relative;
+    width:210mm;
+    height:297mm;
+    background:var(--ivory-2);
+    color:var(--ink);
+    overflow:hidden;
+    box-shadow:0 8px 40px rgba(0,0,0,0.35);
+    flex-shrink:0;
+  }
+  .page::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 50% 8%, rgba(184,146,74,0.10), transparent 45%),
+      radial-gradient(circle at 50% 96%, rgba(15,59,51,0.06), transparent 50%);
+    pointer-events:none;
+  }
+  .frame{
+    position:absolute;
+    inset:9mm;
+    border:1.4pt solid var(--gold);
+    padding:5mm;
+  }
+  .frame-inner{
+    position:relative;
+    height:100%;
+    width:100%;
+    border:0.6pt solid var(--gold-light);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:9mm 16mm 7mm;
+  }
+  .corner{ position:absolute; width:26mm; height:26mm; opacity:0.9; }
+  .corner svg{width:100%;height:100%;}
+  .corner.tl{top:-1mm;left:-1mm;}
+  .corner.tr{top:-1mm;right:-1mm;transform:scaleX(-1);}
+  .corner.bl{bottom:-1mm;left:-1mm;transform:scaleY(-1);}
+  .corner.br{bottom:-1mm;right:-1mm;transform:scale(-1,-1);}
+  .top-strip{ width:100%; margin-bottom:2mm; }
+  .top-strip-title{
+    font-size:9pt; letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--deep-teal); font-weight:500;
+  }
+  .guest-line{
+    margin-top:2mm; font-size:10.5pt; display:flex; align-items:flex-end;
+    justify-content:center; gap:6px; flex-wrap:wrap;
+  }
+  .guest-box{ display:inline-block; min-width:58mm; border-bottom:0.6pt solid var(--gold); height:13mm; }
+  .arch-motif{ width:24mm; margin-top:1mm; }
+  .bismillah{ font-family:'Amiri',serif; font-size:22pt; color:var(--deep-teal); margin-top:2mm; letter-spacing:1px; }
+  .kicker{ margin-top:4mm; font-weight:500; letter-spacing:5px; font-size:9pt; color:var(--gold); text-transform:uppercase; }
+  .title{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:29pt; color:var(--deep-teal); margin-top:2mm; line-height:1.1; }
+  .title small{ display:block; font-family:'Jost',sans-serif; font-weight:400; font-size:10.5pt; letter-spacing:2px; color:var(--ink); margin-top:2mm; text-transform:uppercase; }
+  .divider{ display:flex; align-items:center; gap:10px; margin:4mm 0 4mm; width:70%; }
+  .divider .line{flex:1;height:1px;background:linear-gradient(to right, transparent, var(--gold), transparent);}
+  .divider .diamond{ width:7px;height:7px; background:var(--gold); transform:rotate(45deg); }
+  .intro{ font-size:10.5pt; line-height:1.6; max-width:130mm; color:var(--ink); }
+  .names-block{ margin:4mm 0 4mm; width:100%; }
+  .name{ font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:18pt; color:var(--deep-teal); line-height:1.2; }
+  .amp{ font-family:'Cormorant Garamond',serif; font-size:13pt; color:var(--gold); margin:1mm 0; letter-spacing:2px; }
+  .doa-note{ font-size:9pt; color:#5b5947; font-style:italic; margin-top:2mm; max-width:120mm; line-height:1.5; }
+  .details{
+    margin-top:4mm; width:100%; max-width:145mm;
+    background:linear-gradient(180deg, rgba(15,59,51,0.04), rgba(15,59,51,0.00));
+    border-top:0.6pt solid var(--gold-light); border-bottom:0.6pt solid var(--gold-light);
+    padding:4mm 4mm; display:flex; justify-content:center; gap:14mm;
+  }
+  .detail-item{ display:flex; flex-direction:column; align-items:center; gap:2mm; }
+  .detail-label{ font-size:8.5pt; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:500; }
+  .detail-value{ font-family:'Cormorant Garamond',serif; font-size:16pt; font-weight:600; color:var(--deep-teal); line-height:1.25; }
+  .detail-sub{ font-size:9pt; color:var(--ink); }
+  .vsep{ width:0.6pt; background:var(--gold-light); }
+  .address{ margin-top:4mm; font-size:10pt; line-height:1.55; max-width:120mm; }
+  .address b{color:var(--deep-teal);font-weight:600;}
+  .closing{ margin-top:4mm; font-size:10pt; line-height:1.55; max-width:120mm; }
+  .host{ margin-top:3mm; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13pt; color:var(--deep-teal); }
+  .footer-ornament{ margin-top:auto; padding-top:3mm; width:18mm; opacity:0.85; }
+  .footer-ornament svg{width:100%;}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="app-header">
+    <div class="app-eyebrow">Generator Undangan</div>
+    <div class="app-title">Desain &amp; Undangan</div>
+    <div class="app-sub">Isi detail acara di sebelah kiri, pratinjau undangan akan diperbarui otomatis. Klik unduh untuk mendapatkan file PDF siap cetak (A4).</div>
+    <svg class="motif" viewBox="0 0 100 100" fill="none">
+      <path d="M62 12 C48 12 37 24 37 39 C37 54 48 66 62 66 C66 66 70 65 73 63 C64 61 57 51 57 39 C57 27 64 17 73 15 C70 13 66 12 62 12 Z" fill="#D9BD84" stroke="#D9BD84" stroke-width="1"/>
+      <path d="M83 28 L86 35 L93 36 L88 41 L89 48 L83 44.5 L77 48 L78 41 L73 36 L80 35 Z" fill="#D9BD84"/>
+    </svg>
+  </div>
+
+  <div class="layout">
+
+    <!-- ===== FORM ===== -->
+    <div class="form-panel">
+      <div class="form-section-label">1 · Nama Acara</div>
+      <div class="field">
+        <label for="eventName">Nama acara</label>
+        <input id="eventName" type="text" value="Yasinan &amp; Kirim Do'a" maxlength="60">
+      </div>
+
+      <hr class="hr-gold">
+
+      <div class="form-section-label">2 · Waktu Acara</div>
+      <div class="field-row">
+        <div class="field">
+          <label for="dayName">Hari</label>
+          <input id="dayName" type="text" placeholder="Senin" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="dateNum">Tanggal</label>
+          <input id="dateNum" type="text" placeholder="17" maxlength="10">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="monthName">Bulan</label>
+          <input id="monthName" type="text" value="Agustus" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="yearNum">Tahun</label>
+          <input id="yearNum" type="text" value="2026" maxlength="8">
+        </div>
+      </div>
+      <div class="field">
+        <label for="timeVal">Jam</label>
+        <input id="timeVal" type="text" placeholder="19.30 WIB" maxlength="30">
+      </div>
+
+      <hr class="hr-gold">
+
+      <div class="form-section-label">3 · Lokasi Acara</div>
+      <div class="field">
+        <label for="locationVal">Alamat / lokasi</label>
+        <textarea id="locationVal" placeholder="Kediaman Bapak/Ibu ..., Jl. Contoh No. 1, Jakarta"></textarea>
+      </div>
+
+      <hr class="hr-gold">
+
+      <div class="form-section-label">4 · Isi Undangan</div>
+      <div class="field">
+        <label for="introText">Teks Isi Undangan</label>
+        <textarea id="introText" placeholder="Dengan memohon rahmat &amp; ridho Allah SWT, kami bermaksud menyelenggarakan acara pembacaan Surat Yasin serta mengirimkan do'a, khususnya yang dipanjatkan untuk almarhum &amp; almarhumah:"></textarea>
+      </div>
+
+      <hr class="hr-gold">
+
+      <div class="form-section-label">5 · Lelaki / Perempuan</div>
+      <div class="field">
+        <label for="nameMale">Nama Lelaki</label>
+        <input id="nameMale" type="text" placeholder="H. Nasrowi bin M. Hasan" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="nameFemale">Nama Perempuan</label>
+        <input id="nameFemale" type="text" placeholder="Agustina binti H. Ibrahim Lakoni" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="doaText">Teks do'a</label>
+        <textarea id="doaText" placeholder="Semoga Allah SWT mengampuni dosa keduanya, melapangkan kuburnya, dan menempatkan keduanya di sisi-Nya yang mulia. Aamiin."></textarea>
+      </div>
+
+      <hr class="hr-gold">
+
+      <div class="form-section-label">6 · Tuan Rumah</div>
+      <div class="field">
+        <label for="hostName">Nama tuan rumah</label>
+        <input id="hostName" type="text" placeholder="Keluarga Besar Bpk. H. Nasrowi &amp; Ibu Agustina" maxlength="100">
+      </div>
+
+      <hr class="hr-gold">
+
+      <button class="download-btn" id="downloadBtn">Unduh Undangan (PDF)</button>
+      <div class="form-hint">File akan diunduh otomatis dalam format PDF A4, mengikuti tampilan pratinjau di sebelah kanan.</div>
+    </div>
+
+    <!-- ===== PREVIEW ===== -->
+    <div class="preview-panel">
+      <div class="preview-frame">
+        <div class="scale-viewport">
+          <div id="scaleWrap">
+            <div class="page" id="invitationPage">
+              <div class="frame">
+                <div class="frame-inner">
+
+                  <div class="top-strip">
+                    <div class="top-strip-title" id="outTopStrip">Undangan Yasinan &amp; Kirim Do'a &nbsp;|&nbsp; _______ Agustus 2026</div>
+                    <div class="guest-line">Kepada Yth. Bapak/Ibu/Saudara/i <span class="guest-box"></span></div>
+                  </div>
+
+                  <div class="corner tl"><svg viewBox="0 0 100 100"><path d="M0 0 H100 M0 0 V100" stroke="#B8924A" stroke-width="1.5" fill="none"/><path d="M4 4 H70 M4 4 V70" stroke="#B8924A" stroke-width="0.8" fill="none"/><g stroke="#B8924A" stroke-width="1" fill="none"><path d="M14 14 L26 14 L26 26 L14 26 Z" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4"/></g><path d="M0 34 Q34 34 34 0" stroke="#B8924A" stroke-width="1" fill="none"/></svg></div>
+                  <div class="corner tr"><svg viewBox="0 0 100 100"><path d="M0 0 H100 M0 0 V100" stroke="#B8924A" stroke-width="1.5" fill="none"/><path d="M4 4 H70 M4 4 V70" stroke="#B8924A" stroke-width="0.8" fill="none"/><g stroke="#B8924A" stroke-width="1" fill="none"><path d="M14 14 L26 14 L26 26 L14 26 Z" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4"/></g><path d="M0 34 Q34 34 34 0" stroke="#B8924A" stroke-width="1" fill="none"/></svg></div>
+                  <div class="corner bl"><svg viewBox="0 0 100 100"><path d="M0 0 H100 M0 0 V100" stroke="#B8924A" stroke-width="1.5" fill="none"/><path d="M4 4 H70 M4 4 V70" stroke="#B8924A" stroke-width="0.8" fill="none"/><g stroke="#B8924A" stroke-width="1" fill="none"><path d="M14 14 L26 14 L26 26 L14 26 Z" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4"/></g><path d="M0 34 Q34 34 34 0" stroke="#B8924A" stroke-width="1" fill="none"/></svg></div>
+                  <div class="corner br"><svg viewBox="0 0 100 100"><path d="M0 0 H100 M0 0 V100" stroke="#B8924A" stroke-width="1.5" fill="none"/><path d="M4 4 H70 M4 4 V70" stroke="#B8924A" stroke-width="0.8" fill="none"/><g stroke="#B8924A" stroke-width="1" fill="none"><path d="M14 14 L26 14 L26 26 L14 26 Z" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4"/></g><path d="M0 34 Q34 34 34 0" stroke="#B8924A" stroke-width="1" fill="none"/></svg></div>
+
+                  <svg class="arch-motif" viewBox="30 6 68 66" fill="none">
+                    <path d="M62 12 C48 12 37 24 37 39 C37 54 48 66 62 66 C66 66 70 65 73 63 C64 61 57 51 57 39 C57 27 64 17 73 15 C70 13 66 12 62 12 Z" fill="#B8924A" stroke="#B8924A" stroke-width="1"/>
+                    <path d="M83 28 L86 35 L93 36 L88 41 L89 48 L83 44.5 L77 48 L78 41 L73 36 L80 35 Z" fill="#B8924A"/>
+                  </svg>
+
+                  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+                  <div class="kicker">Undangan</div>
+                  <div class="title" id="outTitle">Yasinan &amp; Kirim Do'a
+                    <small>Merangkai Do'a, Menyambung Silaturahmi</small>
+                  </div>
+
+                  <div class="divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+
+                  <div class="intro" id="outIntro">
+                    Dengan memohon rahmat &amp; ridho Allah SWT, kami bermaksud menyelenggarakan
+                    acara pembacaan Surat Yasin serta mengirimkan do'a, khususnya yang
+                    dipanjatkan untuk almarhum &amp; almarhumah:
+                  </div>
+
+                  <div class="names-block" id="outNamesBlock">
+                    <div class="name" id="outNameMale">H. Nasrowi bin M. Hasan</div>
+                    <div class="amp" id="outAmp">&amp;</div>
+                    <div class="name" id="outNameFemale">Agustina binti H. Ibrahim Lakoni</div>
+                    <div class="doa-note" id="outDoaText">Semoga Allah SWT mengampuni dosa keduanya, melapangkan kuburnya,<br>dan menempatkan keduanya di sisi-Nya yang mulia. Aamiin.</div>
+                  </div>
+
+                  <div class="details">
+                    <div class="detail-item">
+                      <div class="detail-label">Hari &amp; Tanggal</div>
+                      <div class="detail-value" id="outDateValue"> ____ <br>Agustus 2026</div>
+                      <div class="detail-sub" id="outDaySub"> ___________ </div>
+                    </div>
+                    <div class="vsep"></div>
+                    <div class="detail-item">
+                      <div class="detail-label">Pukul</div>
+                      <div class="detail-value" id="outTime">19.30 WIB</div>
+                      <div class="detail-sub">s/d selesai</div>
+                    </div>
+                  </div>
+
+                  <div class="address" id="outAddress">
+                    Bertempat di kediaman <b>Keluarga Kami</b><br>
+                    <span>di rumah (Alm.) H. Nasrowi</span>
+                  </div>
+
+                  <div class="closing">
+                    Merupakan suatu kehormatan &amp; kebahagiaan bagi kami apabila
+                    Bapak/Ibu/Saudara/i berkenan hadir untuk bersama&#8209;sama melantunkan
+                    do'a. Atas kehadiran &amp; do'a yang dipanjatkan, kami ucapkan
+                    terima kasih.
+                  </div>
+
+                  <div class="host">Kami yang mengundang,<br><span id="outHostName">Keluarga Besar Bpk. H. Nasrowi &amp; Ibu Agustina</span></div>
+
+                  <svg class="footer-ornament" viewBox="0 0 100 30" fill="none">
+                    <path d="M2 15 H40 M60 15 H98" stroke="#B8924A" stroke-width="1"/>
+                    <path d="M50 4 L58 15 L50 26 L42 15 Z" stroke="#B8924A" stroke-width="1.2"/>
+                    <circle cx="50" cy="15" r="2.4" fill="#B8924A"/>
+                  </svg>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+
+  const eventName = $('eventName');
+  const dayName   = $('dayName');
+  const dateNum   = $('dateNum');
+  const monthName = $('monthName');
+  const yearNum   = $('yearNum');
+  const timeVal   = $('timeVal');
+  const locationVal = $('locationVal');
+  const introText  = $('introText');
+  const nameMale   = $('nameMale');
+  const nameFemale = $('nameFemale');
+  const doaText    = $('doaText');
+  const hostName   = $('hostName');
+
+  const outTopStrip = $('outTopStrip');
+  const outTitle    = $('outTitle');
+  const outDateValue= $('outDateValue');
+  const outDaySub   = $('outDaySub');
+  const outTime     = $('outTime');
+  const outAddress  = $('outAddress');
+  const outIntro      = $('outIntro');
+  const outNameMale   = $('outNameMale');
+  const outAmp        = $('outAmp');
+  const outNameFemale = $('outNameFemale');
+  const outDoaText    = $('outDoaText');
+  const outHostName   = $('outHostName');
+
+  function esc(s){
+    return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function render(){
+    const name = eventName.value.trim() || "Yasinan & Kirim Do'a";
+    const day  = dayName.value.trim();
+    const date = dateNum.value.trim() || '____';
+    const month= monthName.value.trim() || '_______';
+    const year = yearNum.value.trim() || '____';
+    const time = timeVal.value.trim() || '____ WIB';
+    const loc  = locationVal.value.trim();
+
+    outTopStrip.innerHTML = `Undangan ${esc(name)} &nbsp;|&nbsp; ${esc(date)} ${esc(month)} ${esc(year)}`;
+
+    outTitle.innerHTML = `${esc(name)}<small>Merangkai Do'a, Menyambung Silaturahmi</small>`;
+
+    outDateValue.innerHTML = `${esc(date)}<br>${esc(month)} ${esc(year)}`;
+    outDaySub.textContent = day || '___________';
+
+    outTime.textContent = time;
+
+    if (loc){
+      outAddress.innerHTML = `Bertempat di:<br><b>${esc(loc)}</b>`;
+    } else {
+      outAddress.innerHTML = `Bertempat di kediaman <b>Keluarga Kami</b><br><span>di rumah (Alm.) H. Nasrowi</span>`;
+    }
+
+    const intro = introText.value.trim();
+    outIntro.innerHTML = intro
+      ? esc(intro).replace(/\n/g,'<br>')
+      : `Dengan memohon rahmat &amp; ridho Allah SWT, kami bermaksud menyelenggarakan acara pembacaan Surat Yasin serta mengirimkan do'a, khususnya yang dipanjatkan untuk almarhum &amp; almarhumah:`;
+
+    const male   = nameMale.value.trim();
+    const female = nameFemale.value.trim();
+
+    if (male){
+      outNameMale.textContent = male;
+      outNameMale.style.display = '';
+    } else {
+      outNameMale.textContent = 'H. Nasrowi bin M. Hasan';
+      outNameMale.style.display = '';
+    }
+
+    if (female){
+      outNameFemale.textContent = female;
+      outNameFemale.style.display = '';
+    } else {
+      outNameFemale.textContent = 'Agustina binti H. Ibrahim Lakoni';
+      outNameFemale.style.display = '';
+    }
+
+    // Hide the "&" divider and second slot when only one name is actually provided
+    if (male && !female){
+      outAmp.style.display = 'none';
+      outNameFemale.style.display = 'none';
+    } else if (!male && female){
+      outAmp.style.display = 'none';
+      outNameMale.style.display = 'none';
+    } else {
+      outAmp.style.display = '';
+    }
+
+    const doa = doaText.value.trim();
+    outDoaText.innerHTML = doa
+      ? esc(doa).replace(/\n/g,'<br>')
+      : `Semoga Allah SWT mengampuni dosa keduanya, melapangkan kuburnya,<br>dan menempatkan keduanya di sisi-Nya yang mulia. Aamiin.`;
+
+    const host = hostName.value.trim();
+    outHostName.textContent = host || 'Keluarga Besar Bpk. H. Nasrowi & Ibu Agustina';
+  }
+
+  [eventName, dayName, dateNum, monthName, yearNum, timeVal, locationVal, introText, nameMale, nameFemale, doaText, hostName].forEach(el=>{
+    el.addEventListener('input', render);
+  });
+  render();
+
+  function fitScale(){
+    const wrap = $('scaleWrap');
+    const viewport = document.querySelector('.scale-viewport');
+    const pageWidthPx = 210 * 3.7795275591; // mm to px at 96dpi
+    const available = viewport.clientWidth;
+    if (!available) return;
+    const scale = Math.min(1, available / pageWidthPx);
+    wrap.style.transform = `scale(${scale})`;
+    const pageHeightPx = 297 * 3.7795275591;
+    viewport.style.height = (pageHeightPx * scale) + 'px';
+  }
+
+  let fitScaleTimer = null;
+  function fitScaleDebounced(){
+    clearTimeout(fitScaleTimer);
+    fitScaleTimer = setTimeout(fitScale, 60);
+  }
+
+  window.addEventListener('resize', fitScaleDebounced);
+  window.addEventListener('orientationchange', fitScaleDebounced);
+  window.addEventListener('load', fitScale);
+
+  if (window.ResizeObserver){
+    const ro = new ResizeObserver(fitScaleDebounced);
+    ro.observe(document.querySelector('.preview-frame'));
+  }
+
+  fitScale();
+  // Re-run once fonts are ready in case metrics shift on mobile browsers
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(fitScale);
+  }
+
+  const downloadBtn = $('downloadBtn');
+  downloadBtn.addEventListener('click', async function(){
+    downloadBtn.disabled = true;
+    const originalLabel = downloadBtn.textContent;
+    downloadBtn.textContent = 'Menyiapkan PDF...';
+
+    const wrap = $('scaleWrap');
+    const originalTransform = wrap.style.transform;
+    wrap.style.transform = 'none';
+
+    try{
+      if (document.fonts && document.fonts.ready){
+        await document.fonts.ready;
+      }
+      await new Promise(r => setTimeout(r, 80));
+
+      const target = $('invitationPage');
+      const canvas = await html2canvas(target, {
+        scale: 3,
+        useCORS: true,
+        backgroundColor: '#FBF8F0'
+      });
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+
+      const namePart = (eventName.value.trim() || 'Undangan').replace(/[^a-zA-Z0-9]+/g,'-');
+      pdf.save(`Undangan-${namePart}.pdf`);
+    } catch(err){
+      console.error(err);
+      alert('Terjadi kesalahan saat membuat PDF. Silakan coba lagi.');
+    } finally {
+      wrap.style.transform = originalTransform;
+      downloadBtn.disabled = false;
+      downloadBtn.textContent = originalLabel;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
